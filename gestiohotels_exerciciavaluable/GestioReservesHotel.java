@@ -20,6 +20,11 @@ public class GestioReservesHotel {
     //  - Capacitat inicial: Estàndard = 30, Suite = 20, Deluxe = 10
     //  - IVA = 21 (%)
 
+    final int estandardCap = 30;
+    final int suiteCap =20;
+    final int deluxeCap = 10;
+    final double iva = 0.21;
+
     // TODO: estructures de dades (HashMap, ArrayList...) per a
     //  - Preus habitacions: Estàndard 50€, Suite 100€, Deluxe 150€
     //  - Preus serveis: Esmorzar 10€, Gimnàs 15€, Spa 20€, Piscina 25€
@@ -27,6 +32,7 @@ public class GestioReservesHotel {
     //  - Reserves (clau = codi de reserva de 3 dígits)
 
     public static void main(String[] args) {
+         Scanner sc = new Scanner(System.in); //creo un scanner para leer los datos introducidos
         // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)
         System.out.println("TODO: implementa el menú i la resta de funcionalitats");
     }
