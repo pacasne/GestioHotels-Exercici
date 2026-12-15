@@ -37,18 +37,31 @@ public class GestioReservesHotel {
     //  -Capacidad inicial de las habitaciones según su tipo (consulta)
     static HashMap<String, Integer> capacidadInicialHabitaciones = new HashMap<>();
 
+    static Scanner sc = new Scanner(System.in); //creo un scanner para leer los datos introducidos. Lo he sacado fuera del main para poder usarlo en otros métodos y le he añadido static.
+
     public static void main(String[] args) {
-         Scanner sc = new Scanner(System.in); //creo un scanner para leer los datos introducidos
+         
          //He establecido la disponiblidad inicial de las habitaciones, los precios de las mismas y el precio de los servicios en los HashMaps correspondientes
         inicialitzarPreus();
         capacidadInicialHabitaciones.put("Estandar", estandardCap);
         capacidadInicialHabitaciones.put("Suite", suiteCap);
         capacidadInicialHabitaciones.put("Deluxe", deluxeCap);
-        // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)
-        System.out.println("TODO: implementa el menú i la resta de funcionalitats");
 
-        inicialitzarPreus();
-        mostrarMenu();
+        disponibilidadTiposHabitaciones.put("Estandar", estandardCap);
+        disponibilidadTiposHabitaciones.put("Suite", suiteCap);
+        disponibilidadTiposHabitaciones.put("Deluxe", deluxeCap);
+
+        // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)
+        
+        int opcio = 0;
+        do {
+            mostrarMenu();
+            System.out.print("Introdueix una opció: ");
+            opcio = sc.nextInt();
+            sc.nextLine(); //Neteja buffer
+            gestionarOpcio(opcio);
+        } while (opcio != 6);
+        sc.close();
     }
 
 
@@ -72,34 +85,83 @@ public class GestioReservesHotel {
         System.out.println("=====Gestió de reserves de l'hotel=====");
         System.out.println("1. Reservar una habitació");
         System.out.println("2. Alliberar una habitació");
-        System.out.println("3. Consultar disponibilidad");
+        System.out.println("3. Consultar disponibilitat");
         System.out.println("4. Consultar dades d'una reserva");
-        System.out.println("5. Consultar reserves por tipu");
+        System.out.println("5. Consultar reserves per tipus");
         System.out.println("6. Sortir");
     }
    
     //  gestionarOpcio(int),
 
+    public static void gestionarOpcio(int opcio) {
+        switch (opcio) {
+            case 1:
+                reservarHabitacio();
+                break;
+            case 2:
+                alliberarHabitacio();
+                break;
+            case 3:
+                consultarDisponibilitat();
+                break;
+            case 4:
+                obtindreReserva();
+                break;
+            case 5:
+                obtindreReservaPerTipus();
+                break;
+            case 6:
+                System.out.println("Sortint del programa...");
+                break;
 
+            default:
+                System.out.println("Opció no vàlida. Torna-ho a intentar.");
+        }
+    }
 
     //  reservarHabitacio(), 
+    public static void reservarHabitacio() {
 
+    }
 
     //  alliberarHabitacio(),
+    public static void alliberarHabitacio() {
 
+    }
 
     //  consultarDisponibilitat(),
+    public static void consultarDisponibilitat() {
 
+    }
 
 
     //  obtindreReserva(),
+    public static void obtindreReserva() {
 
+    }
 
     //  obtindreReservaPerTipus(), 
 
+    public static void obtindreReservaPerTipus() {
 
+    }
     //  calcularPreuTotal(),
-
+    public static double calcularPreuTotal() {
+        double total = 0.0;
+        //Por escribir la lógica para calcular el precio total de la reserva, incluyendo el precio de la habitación, los servicios seleccionados y aplicando el IVA correspondiente.
+        return total;
+    }
 
     //  generarCodiReserva()
+
+    public static String generarCodiReserva() {
+    String codiReserva;
+    do {
+        // Generar un codi de reserva de 3 dígits (100-999)
+        int numAleatori = (int) (Math.random() * 900) + 100;
+        codiReserva = String.format("%03d", numAleatori);
+    } while (reservas.containsKey(codiReserva)); // He utilizado un bucle do-while para asegurarme de que el código generado no esté ya en uso en el HashMap de reservas. 
+    // El while comprueba si el código ya existe. Si ya existe, entonces vuelve a hacer el do. En el momento en el que no exista, entonces nos devuelve el código con el return.
+    return codiReserva;
+}  
 }
