@@ -217,7 +217,7 @@ public class GestioReservesHotel {
     reservas.put(codi, dadesReserva);
     disponibilidadTiposHabitaciones.put(tipusHabitacio, disponibles - 1);
 
-    // BLOQUE 5: Mostrar confirmación igual que la captura (pero con "Codi de reserva:" para pasar Proves.java)
+    //Mostrar confirmación igual que la captura (pero con "Codi de reserva:" para pasar Proves.java)
     System.out.println("Reserva creada correctament.");
     System.out.println("======================================");
     System.out.println("Codi de reserva: " + codi);
@@ -226,9 +226,37 @@ public class GestioReservesHotel {
 }
 
     //  alliberarHabitacio(),
-    public static void alliberarHabitacio() {
+  public static void alliberarHabitacio() {
+    // Pido al usuario el código de la reserva que quiere liberar
+    System.out.println("\n--- Alliberar una habitació ---");
+    System.out.print("Introdueix el codi de reserva (0 per a sortir): ");
+    String codi = sc.nextLine(); // Leo el código
 
+    // Si el usuario escribe "0", cancelamos y volvemos al menú principal
+    if (codi == "0") {
+        return;
     }
+
+    // Compruebo si ese código existe en el HashMap de reservas
+    if (!reservas.containsKey(codi)) { // Si no existe, muestro un mensaje de error y salgo
+        System.out.println("Codi de reserva no trobat.");
+        return;
+    }
+
+    //Antes de borrar la reserva, recuperamos su ArrayList para saber qué tipo de habitación era (la posición 0)
+    ArrayList<String> dades = reservas.get(codi);
+    String tipusHabitacio = dades.get(0);
+
+    // Elimino la reserva del HashMap usando su código
+    reservas.remove(codi);
+
+    // Tengo que traercuántas habitaciones libres había de ese tipo y le sumamos 1
+    int disponibles = disponibilidadTiposHabitaciones.get(tipusHabitacio);
+    disponibilidadTiposHabitaciones.put(tipusHabitacio, disponibles + 1);
+
+    //Confirmo al usuario que la habitación ha sido liberada correctamente
+    System.out.println("Reserva " + codi + " alliberada correctament.");
+}
 
     //  consultarDisponibilitat(),
   public static void consultarDisponibilitat() {
@@ -245,9 +273,41 @@ public class GestioReservesHotel {
 
 
     //  obtindreReserva(),
-    public static void obtindreReserva() {
+  public static void obtindreReserva() {
+    // Pido el código de la reserva que se quiere consultar
+    System.out.print("Introdueix el codi de reserva: ");
+    String codi = sc.nextLine();
 
+    //Si escribe "0", volvemos al menú sin hacer nada
+    if (codi == "0") {
+        return;
     }
+
+    // Si el código no existe en el HashMap, se avisa de que no se ha encontrado y salimos.
+    if (!reservas.containsKey(codi)) {
+        System.out.println("Codi de reserva no trobat.");
+        return;
+    }
+
+    // Obtenemos la lista con todos los datos de esa reserva con el .get según el código de la reserva
+    ArrayList<String> dades = reservas.get(codi);
+
+    // Se muestranlos datos código, tipo (posición 0) y precio total (posición 1)
+    System.out.println("Dades de la reserva:");
+    System.out.println("- Codi de reserva: " + codi);
+    System.out.println("- Tipus d'habitació: " + dades.get(0));
+    System.out.println("- Preu total: " + dades.get(1) + " EUR");
+    System.out.println("- Serveis adicionals:");
+
+    //Si la lista solo tiene 2 elementos (tipo y precio), es que no contrató ningún servicio
+    if (dades.size() == 2) {
+        System.out.println("   -> Cap");
+    } else { // Si la lista tiene más de 2 elementos, recorremos desde la posición 2 hasta el final para mostrar cada servicio
+        for (int i = 2; i < dades.size(); i++) {
+            System.out.println("   -> " + dades.get(i));
+        }
+    }
+}
 
     //  obtindreReservaPerTipus(), 
 
