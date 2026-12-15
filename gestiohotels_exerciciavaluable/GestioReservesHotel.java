@@ -130,9 +130,17 @@ public class GestioReservesHotel {
     }
 
     //  consultarDisponibilitat(),
-    public static void consultarDisponibilitat() {
+  public static void consultarDisponibilitat() {
+    String[] tipusHabitacions = {"Estandar", "Suite", "Deluxe"}; // Array con el tipo de habitaciones
+    System.out.println("\n--- Disponibilitat d'habitacions ---");
 
+    for (int i = 0; i < tipusHabitacions.length; i++) { // este bucle recorre el array de los tipos de habitaciones y obtiene la disponibilidad y la capacidad de cada una (a partir de los hashmap)
+        String tipus = tipusHabitacions[i];
+        int lliures = disponibilidadTiposHabitaciones.get(tipus);
+        int ocupades = capacidadInicialHabitaciones.get(tipus) - lliures;
+        System.out.println(tipus + ": " + lliures + " lliures, " + ocupades + " ocupades");
     }
+}
 
 
     //  obtindreReserva(),
