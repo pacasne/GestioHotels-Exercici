@@ -217,7 +217,7 @@ public class GestioReservesHotel {
     reservas.put(codi, dadesReserva);
     disponibilidadTiposHabitaciones.put(tipusHabitacio, disponibles - 1);
 
-    //Mostrar confirmación igual que la captura (pero con "Codi de reserva:" para pasar Proves.java)
+    //Mostrar confirmación
     System.out.println("Reserva creada correctament.");
     System.out.println("======================================");
     System.out.println("Codi de reserva: " + codi);
@@ -233,7 +233,7 @@ public class GestioReservesHotel {
     String codi = sc.nextLine(); // Leo el código
 
     // Si el usuario escribe "0", cancelamos y volvemos al menú principal
-    if (codi == "0") {
+    if (codi.equals("0")) {
         return;
     }
 
@@ -243,14 +243,14 @@ public class GestioReservesHotel {
         return;
     }
 
-    //Antes de borrar la reserva, recuperamos su ArrayList para saber qué tipo de habitación era (la posición 0)
+    //Antes de borrar la reserva, recuperamos la lista para saber qué tipo de habitación era (la posición 0)
     ArrayList<String> dades = reservas.get(codi);
     String tipusHabitacio = dades.get(0);
 
     // Elimino la reserva del HashMap usando su código
     reservas.remove(codi);
 
-    // Tengo que traercuántas habitaciones libres había de ese tipo y le sumamos 1
+    // Tengo que traercuántas habitaciones libres había de ese tipo y sumarle 1
     int disponibles = disponibilidadTiposHabitaciones.get(tipusHabitacio);
     disponibilidadTiposHabitaciones.put(tipusHabitacio, disponibles + 1);
 
@@ -279,11 +279,11 @@ public class GestioReservesHotel {
     String codi = sc.nextLine();
 
     //Si escribe "0", volvemos al menú sin hacer nada
-    if (codi == "0") {
+    if (codi.equals("0")) {
         return;
     }
 
-    // Si el código no existe en el HashMap, se avisa de que no se ha encontrado y salimos.
+    // Si el código no existe en el HashMap, se avisa de que no se ha encontrado y salimos
     if (!reservas.containsKey(codi)) {
         System.out.println("Codi de reserva no trobat.");
         return;
@@ -319,7 +319,7 @@ public static double calcularPreuTotal(String tipusHabitacio, ArrayList<String> 
     // Tenemos que calcular el precio total de la reserva, sumando el precio de la habitación y el precio de los servicios elegidos, y aplicando el IVA del 21%.
     double total = precioHabitaciones.get(tipusHabitacio); // obtenemos el precio de la habitación según el tipo
 
-    // Recorremos la lista de servicios elegidos y sumamos el precio de cada uno
+    // Recorro la lista de servicios elegidos y sumo el precio de cada uno
     for (int i = 0; i < serveis.size(); i++) {
         String servei = serveis.get(i);
         total = total + precioServicios.get(servei);
