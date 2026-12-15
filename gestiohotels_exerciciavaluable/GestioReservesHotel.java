@@ -121,8 +121,109 @@ public class GestioReservesHotel {
 
     //  reservarHabitacio(), 
     public static void reservarHabitacio() {
-
+    // Muestro los tipos de habitación tipos disponibles con su precio y que se puedan elegir.
+    String[] tipusHabitacions = {"Estandar", "Suite", "Deluxe"};
+    System.out.println("\nTipus d'habitació disponibles:");
+    for (int i = 0; i < tipusHabitacions.length; i++) {
+        String tipus = tipusHabitacions[i];
+        int lliures = disponibilidadTiposHabitaciones.get(tipus);
+        double preu = precioHabitaciones.get(tipus);
+        System.out.println("- " + tipus + " (" + lliures + " disponibles) - " + preu + " EUR per nit");
     }
+
+    System.out.print("Introdueix un tipus d'habitació: 1(Estàndard), 2(Suite) o 3(Deluxe): ");
+    int opcioHab = sc.nextInt();
+    sc.nextLine();
+
+    String tipusHabitacio = "";
+    switch (opcioHab) {
+        case 1:
+            tipusHabitacio = "Estandar";
+            break;
+        case 2:
+            tipusHabitacio = "Suite";
+            break;
+        case 3:
+            tipusHabitacio = "Deluxe";
+            break;
+        case 0:
+            return;
+        default:
+            System.out.println("Opció no vàlida.");
+            return;
+    }
+
+    // Comprobar disponibilidad antes de pedir servicios
+    int disponibles = disponibilidadTiposHabitaciones.get(tipusHabitacio);
+    if (disponibles <= 0) {
+        System.out.println("No queden habitacions disponibles");
+        return;
+    }
+
+    // Elegir servicios adicionales (no se pueden repetir)
+    ArrayList<String> serveisTriats = new ArrayList<>();
+    System.out.println("\nSelecciona un servei addicional:");
+    System.out.println("Opcions: 1(Esmorzar - 10 EUR), 2(Gimnàs - 15 EUR), 3(Spa - 20 EUR), 4(Piscina - 25 EUR) o 0(Finalitzar)");
+
+    int opcioServei = 0;
+    do {
+        System.out.print("Introdueix el servei: ");
+        opcioServei = sc.nextInt();
+        sc.nextLine();
+
+        String servei = "";
+        switch (opcioServei) {
+            case 1:
+                servei = "Esmorzar";
+                break;
+            case 2:
+                servei = "Gimnàs";
+                break;
+            case 3:
+                servei = "Spa";
+                break;
+            case 4:
+                servei = "Piscina";
+                break;
+            case 0:
+                System.out.println("S'ha finalitzat la introducció de serveis adicionals");
+                break;
+            default:
+                System.out.println("Servei no vàlid.");
+                break;
+        }
+
+        if (!servei.isEmpty()) {
+            if (serveisTriats.contains(servei)) {
+                System.out.println("Aquest servei ja està afegit.");
+            } else {
+                serveisTriats.add(servei);
+            }
+        }
+    } while (opcioServei != 0);
+
+    //Calculo precio, genero el código de la reserva, la guardo en el hasshmap de la reserva y resto la disponibilidad
+    double preuTotal = calcularPreuTotal(tipusHabitacio, serveisTriats);
+    String preuFormatat = String.format("%.2f", preuTotal);
+    String codi = generarCodiReserva();
+
+    ArrayList<String> dadesReserva = new ArrayList<>();
+    dadesReserva.add(tipusHabitacio); // Posición 0: tipo de habitación
+    dadesReserva.add(preuFormatat);   // Posición 1: precio total con IVA
+    for (int i = 0; i < serveisTriats.size(); i++) {
+        dadesReserva.add(serveisTriats.get(i)); // Posiciones 2..: servicios elegidos
+    }
+
+    reservas.put(codi, dadesReserva);
+    disponibilidadTiposHabitaciones.put(tipusHabitacio, disponibles - 1);
+
+    // BLOQUE 5: Mostrar confirmación igual que la captura (pero con "Codi de reserva:" para pasar Proves.java)
+    System.out.println("Reserva creada correctament.");
+    System.out.println("======================================");
+    System.out.println("Codi de reserva: " + codi);
+    System.out.println("--------------------------------------");
+    System.out.println("Preu total de la reserva: " + preuFormatat + " EUR\n");
+}
 
     //  alliberarHabitacio(),
     public static void alliberarHabitacio() {
@@ -154,11 +255,20 @@ public class GestioReservesHotel {
 
     }
     //  calcularPreuTotal(),
-    public static double calcularPreuTotal() {
-        double total = 0.0;
-        //Por escribir la lógica para calcular el precio total de la reserva, incluyendo el precio de la habitación, los servicios seleccionados y aplicando el IVA correspondiente.
-        return total;
+public static double calcularPreuTotal(String tipusHabitacio, ArrayList<String> serveis) {
+    // Tenemos que calcular el precio total de la reserva, sumando el precio de la habitación y el precio de los servicios elegidos, y aplicando el IVA del 21%.
+    double total = precioHabitaciones.get(tipusHabitacio); // obtenemos el precio de la habitación según el tipo
+
+    // Recorremos la lista de servicios elegidos y sumamos el precio de cada uno
+    for (int i = 0; i < serveis.size(); i++) {
+        String servei = serveis.get(i);
+        total = total + precioServicios.get(servei);
     }
+
+    // Aplicamos el 21% de IVA al subtotal (habitación + servicios)
+    total = total * (1 + iva);
+    return total;
+}
 
     //  generarCodiReserva()
 
